@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WISHI · Jalal Mashhadi Fard Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171c17;color:#f6f0df;font:14px Arial,sans-serif;height:100dvh;display:grid;grid-template-rows:56px 1fr 64px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:0 3vw}
+a,button{color:inherit;text-decoration:none}
+a{letter-spacing:.16em;font-weight:bold}
+button{background:none;border:0;font:inherit;cursor:pointer;min-width:40px;height:40px}
+button:hover,button:focus-visible{background:#ffffff20}
+button:disabled{opacity:.3}
+main{display:grid;place-items:center;min-height:0;touch-action:pan-y pinch-zoom}
+figure{position:relative;margin:0;width:min(100vw, (100dvh - 120px)*16/9);aspect-ratio:16/9;overflow:hidden;--split:50%}
+img{display:block;width:100%;height:100%;object-fit:contain}
+#original{position:absolute;inset:0;object-fit:cover;transform:scale(1.18);transform-origin:52% 18%}
+#reveal{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+#bar{position:absolute;inset:0 auto 0 var(--split);width:2px;background:white;pointer-events:none}
+#bar:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:#59192b;color:white;border:1px solid;border-radius:50%;width:42px;text-align:center;line-height:42px;font-size:23px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+input:focus-visible+#bar{box-shadow:0 0 0 3px #691b39}
+[hidden]{display:none!important}
+#dots{display:flex;gap:0}
+#dots button{min-width:0;width:clamp(14px,3vw,46px);padding:2px}
+#dots button:before{content:'';display:block;height:3px;background:#596455}
+#dots [aria-current=true]:before{background:#f6f0df}
+#count{font-variant-numeric:tabular-nums;white-space:nowrap}
+nav button{font-size:24px}
+@media(max-width:600px){body{font-size:12px}nav,footer{gap:3px}#caption{text-align:right}}
+@media(prefers-reduced-motion:no-preference){.enter{animation:appear .4s ease-out}@keyframes appear{from{opacity:.3;transform:translateY(8px)}}}
+</style>
+<header><a href="/architecture/wishi">← WISHI</a><span id="caption" aria-live="polite"></span><button id="full" aria-label="Toggle fullscreen">⛶</button></header>
+<main><figure>
+<img id="sheet" src="cover.png" alt="Darvishian Pistachio Pâtisserie">
+<div id="compare" hidden>
+<img id="original" src="before.jpeg" alt="Empty Revit storefront">
+<img id="reveal" src="final.webp" alt="WISHI concept render">
+<input type="range" value="50" aria-label="Reveal the empty storefront on the left">
+<span id="bar"></span>
+</div>
+</figure></main>
+<footer><span id="count"></span><div id="dots"></div><nav><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></nav></footer>
+<script>
+const slides=[
+ ['cover.png','Darvishian · Pistachio Pâtisserie'],
+ ['process.png','The design process'],
+ ['identity.webp','Identity'],
+ ['founders.webp','The founders'],
+ ['palette.webp','The pistachio palette'],
+ ['programme.webp','Five functions · 55 m²'],
+ ['synthesis.webp','Design synthesis'],
+ ['studies.png','First plan studies'],
+ ['sketches.webp','From plan to façade'],
+ [null,'Revit ↔ WISHI · Drag to compare'],
+ ['final.webp','WISHI · Mashhad']
+]
+const get=id=>document.getElementById(id)
+const frame=document.querySelector('figure')
+const slider=document.querySelector('input')
+let current=0
+function show(index){
+ current=Math.max(0,Math.min(slides.length-1,index))
+ const [src,title]=slides[current]
+ get('sheet').hidden=!src
+ get('compare').hidden=!!src
+ if(src){get('sheet').src=src;get('sheet').alt=title}
+ get('caption').textContent=title
+ get('count').textContent=String(current+1).padStart(2,'0')+' / '+slides.length
+ get('prev').disabled=current===0
+ get('next').disabled=current===slides.length-1
+ Array.from(get('dots').children).forEach((button,i)=>button.setAttribute('aria-current',String(i===current)))
+ frame.classList.remove('enter')
+ void frame.offsetWidth
+ frame.classList.add('enter')
+}
+slides.forEach(([,title],i)=>{
+ const button=document.createElement('button')
+ button.title=title
+ button.setAttribute('aria-label',title)
+ button.onclick=()=>show(i)
+ get('dots').append(button)
+})
+slider.oninput=()=>frame.style.setProperty('--split',slider.value+'%')
+get('prev').onclick=()=>show(current-1)
+get('next').onclick=()=>show(current+1)
+document.onkeydown=e=>{
+ if(e.target===slider)return
+ if(e.key==='ArrowRight')show(current+1)
+ if(e.key==='ArrowLeft')show(current-1)
+}
+let start
+document.querySelector('main').ontouchstart=e=>{start=e.touches.length===1&&e.target!==slider?e.touches[0].clientX:null}
+document.querySelector('main').ontouchend=e=>{
+ if(start===null||!e.changedTouches.length)return
+ const dx=e.changedTouches[0].clientX-start
+ if(Math.abs(dx)>55)show(current-Math.sign(dx))
+ start=null
+}
+get('full').hidden=!document.fullscreenEnabled
+get('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+show(0)
+</script>
+</html>

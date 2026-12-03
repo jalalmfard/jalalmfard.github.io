@@ -29,6 +29,11 @@
               "src/manifest.webmanifest",
               {
                 "glob": "**/*",
+                "input": "src/presentations/wishi",
+                "output": "/presentations/wishi"
+              },
+              {
+                "glob": "**/*",
                 "input": "src/presentations/aram",
                 "output": "/presentations/aram"
               },

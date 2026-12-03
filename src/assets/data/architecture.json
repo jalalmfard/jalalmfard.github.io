@@ -4,6 +4,26 @@
   "description": "Selected architecture and interior design projects by Jalal Mashhadi Fard.",
   "images": [
     {
+      "id": "wishi",
+      "title": "WISHI",
+      "src": "/presentations/wishi/final.webp",
+      "place": -1,
+      "location": "Mashhad / Iran",
+      "status": "Concept design · 55 m²",
+      "description": "On Nastaran Street in Mashhad, sisters Faezeh and Negin Darvishian are bringing their family’s pistachio harvest into a 55 m² pâtisserie. A curved shell frames glimpses of burgundy shelving and the green pastry counter beyond. Customers can watch the chef finish pastries, browse pistachio products or sit down for coffee.\n\nDesign by Jalal Mashhadi Fard Studio\nArchitecture & Creative Director: Jalal Mashhadi Fard\nClients: Faezeh Darvishian and Negin Darvishian\nLaunch consultants: Amir Boroudi and Afrooz Vaezi\nMarketing consultant: Paradise Creative House",
+      "presentation": {
+        "url": "/presentations/wishi/",
+        "label": "WISHI · Interactive concept presentation"
+      },
+      "images": [
+        {
+          "src": "/presentations/wishi/final.webp",
+          "place": 1,
+          "description": "WISHI · Pistachio Pâtisserie, Nastaran Street"
+        }
+      ]
+    },
+    {
       "id": "elite-home",
       "src": "/presentations/elite-home-chronotope/assets/future-blackbox.webp",
       "title": "Elite Home",
